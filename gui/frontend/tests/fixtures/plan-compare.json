@@ -1,0 +1,41 @@
+{
+ "baseline": {
+  "name": "gui_grp",
+  "sql": "select * from public.gui_big where grp = 7",
+  "analyzed": false,
+  "service": "gui_fixture",
+  "storage": "local",
+  "target": "gui_shard_0",
+  "savedAt": "2026-11-12 10:33:16"
+ },
+ "sameSql": false,
+ "before": {
+  "analyzed": false,
+  "cost": 1369,
+  "executionMs": 0,
+  "planningMs": 0,
+  "rowsProcessed": 0,
+  "diskReadMb": 0,
+  "tempMb": 0,
+  "findings": 0,
+  "mainProblem": "Seq Scan on gui_big",
+  "shape": "Seq Scan on gui_big"
+ },
+ "after": {
+  "analyzed": false,
+  "cost": 307.61,
+  "executionMs": 0,
+  "planningMs": 0,
+  "rowsProcessed": 0,
+  "diskReadMb": 0,
+  "tempMb": 0,
+  "findings": 0,
+  "mainProblem": "Bitmap Heap Scan on gui_big",
+  "shape": "Bitmap Heap Scan on gui_big"
+ },
+ "accessChanges": [
+  "public.gui_big: Seq Scan → Bitmap Heap Scan"
+ ],
+ "resolved": [],
+ "introduced": []
+}

@@ -1,0 +1,143 @@
+{
+ "sql": "select * from public.gui_big where grp = 7",
+ "analyzed": false,
+ "serverVersion": 140018,
+ "shardCount": 3,
+ "groups": [
+  {
+   "shape": "Seq Scan on gui_big",
+   "shards": [
+    "gui_shard_0",
+    "gui_shard_1"
+   ],
+   "representative": "gui_shard_0",
+   "planningMs": 0,
+   "executionMs": 0,
+   "rowsReturned": 0,
+   "rowsProcessed": 0,
+   "diskReadMb": 0,
+   "tempMb": 0,
+   "mainProblem": "Seq Scan on gui_big",
+   "risk": "unknown",
+   "notEvaluated": [
+    "bitmap-recheck: needs EXPLAIN ANALYZE (actual rows/time)",
+    "correlated-subplan: needs EXPLAIN ANALYZE (actual rows/time)",
+    "hash-spill: needs EXPLAIN ANALYZE (actual rows/time)",
+    "hashagg-spill: needs EXPLAIN ANALYZE (actual rows/time)",
+    "io-time-dominant: needs track_io_timing",
+    "ios-heap-fetches: needs EXPLAIN ANALYZE (actual rows/time)",
+    "jit-overhead: needs EXPLAIN ANALYZE (actual rows/time)",
+    "late-join-filter: needs EXPLAIN ANALYZE (actual rows/time)",
+    "memoize-miss: needs EXPLAIN ANALYZE (actual rows/time)",
+    "nested-loop-many: needs EXPLAIN ANALYZE (actual rows/time)",
+    "parallel-undersubscribed: needs EXPLAIN ANALYZE (actual rows/time)",
+    "planning-dominates: needs EXPLAIN ANALYZE (actual rows/time)",
+    "row-misestimate: needs EXPLAIN ANALYZE (actual rows/time)",
+    "seqscan-high-filter: needs EXPLAIN ANALYZE (actual rows/time)",
+    "sort-spill: needs EXPLAIN ANALYZE (actual rows/time)",
+    "trigger-overhead: needs EXPLAIN ANALYZE (actual rows/time)",
+    "wal-heavy: needs EXPLAIN (WAL)"
+   ],
+   "findings": [],
+   "tree": {
+    "id": 1,
+    "label": "Seq Scan on gui_big",
+    "type": "Seq Scan",
+    "relation": "public.gui_big",
+    "cost": 1369,
+    "selfCost": 1369,
+    "planRows": 119,
+    "analyzed": false,
+    "actualRows": 0,
+    "loops": 1,
+    "totalMs": 0,
+    "selfMs": 0,
+    "share": 1,
+    "misestimate": 0,
+    "under": false,
+    "rowsRemoved": 0,
+    "conditions": [
+     "Filter: (gui_big.grp = 7)"
+    ]
+   },
+   "planJson": "[{\"Plan\":{\"Alias\":\"gui_big\",\"Async Capable\":false,\"Filter\":\"(gui_big.grp = 7)\",\"Node Type\":\"Seq Scan\",\"Output\":[\"id\",\"grp\",\"payload\"],\"Parallel Aware\":false,\"Plan Rows\":119,\"Plan Width\":49,\"Relation Name\":\"gui_big\",\"Schema\":\"public\",\"Startup Cost\":0,\"Total Cost\":1369},\"Settings\":{}}]"
+  },
+  {
+   "shape": "Bitmap Heap Scan on gui_big",
+   "shards": [
+    "gui_shard_2"
+   ],
+   "representative": "gui_shard_2",
+   "planningMs": 0,
+   "executionMs": 0,
+   "rowsReturned": 0,
+   "rowsProcessed": 0,
+   "diskReadMb": 0,
+   "tempMb": 0,
+   "mainProblem": "Bitmap Heap Scan on gui_big",
+   "risk": "unknown",
+   "notEvaluated": [
+    "bitmap-recheck: needs EXPLAIN ANALYZE (actual rows/time)",
+    "correlated-subplan: needs EXPLAIN ANALYZE (actual rows/time)",
+    "hash-spill: needs EXPLAIN ANALYZE (actual rows/time)",
+    "hashagg-spill: needs EXPLAIN ANALYZE (actual rows/time)",
+    "io-time-dominant: needs track_io_timing",
+    "ios-heap-fetches: needs EXPLAIN ANALYZE (actual rows/time)",
+    "jit-overhead: needs EXPLAIN ANALYZE (actual rows/time)",
+    "late-join-filter: needs EXPLAIN ANALYZE (actual rows/time)",
+    "memoize-miss: needs EXPLAIN ANALYZE (actual rows/time)",
+    "nested-loop-many: needs EXPLAIN ANALYZE (actual rows/time)",
+    "parallel-undersubscribed: needs EXPLAIN ANALYZE (actual rows/time)",
+    "planning-dominates: needs EXPLAIN ANALYZE (actual rows/time)",
+    "row-misestimate: needs EXPLAIN ANALYZE (actual rows/time)",
+    "seqscan-high-filter: needs EXPLAIN ANALYZE (actual rows/time)",
+    "sort-spill: needs EXPLAIN ANALYZE (actual rows/time)",
+    "trigger-overhead: needs EXPLAIN ANALYZE (actual rows/time)",
+    "wal-heavy: needs EXPLAIN (WAL)"
+   ],
+   "findings": [],
+   "tree": {
+    "id": 1,
+    "label": "Bitmap Heap Scan on gui_big",
+    "type": "Bitmap Heap Scan",
+    "relation": "public.gui_big",
+    "cost": 307.61,
+    "selfCost": 302.42,
+    "planRows": 120,
+    "analyzed": false,
+    "actualRows": 0,
+    "loops": 1,
+    "totalMs": 0,
+    "selfMs": 0,
+    "share": 0.983127986736452,
+    "misestimate": 0,
+    "under": false,
+    "rowsRemoved": 0,
+    "children": [
+     {
+      "id": 2,
+      "label": "Bitmap Index Scan using gui_big_grp",
+      "type": "Bitmap Index Scan",
+      "index": "gui_big_grp",
+      "cost": 5.19,
+      "selfCost": 5.19,
+      "planRows": 120,
+      "analyzed": false,
+      "actualRows": 0,
+      "loops": 1,
+      "totalMs": 0,
+      "selfMs": 0,
+      "share": 0.016872013263548,
+      "misestimate": 0,
+      "under": false,
+      "rowsRemoved": 0,
+      "conditions": [
+       "Index Cond: (gui_big.grp = 7)"
+      ]
+     }
+    ]
+   },
+   "planJson": "[{\"Plan\":{\"Alias\":\"gui_big\",\"Async Capable\":false,\"Node Type\":\"Bitmap Heap Scan\",\"Output\":[\"id\",\"grp\",\"payload\"],\"Parallel Aware\":false,\"Plan Rows\":120,\"Plan Width\":49,\"Plans\":[{\"Async Capable\":false,\"Index Cond\":\"(gui_big.grp = 7)\",\"Index Name\":\"gui_big_grp\",\"Node Type\":\"Bitmap Index Scan\",\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Plan Rows\":120,\"Plan Width\":0,\"Startup Cost\":0,\"Total Cost\":5.19}],\"Recheck Cond\":\"(gui_big.grp = 7)\",\"Relation Name\":\"gui_big\",\"Schema\":\"public\",\"Startup Cost\":5.22,\"Total Cost\":307.61},\"Settings\":{}}]"
+  }
+ ]
+}

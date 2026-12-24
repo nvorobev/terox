@@ -1,0 +1,14 @@
+[
+ {
+  "shard": "gui_shard_0",
+  "ddl": "CREATE TABLE \"public\".\"gui_orders\" (\n  \"id\" integer NOT NULL,\n  \"customer_id\" integer,\n  \"amount\" numeric(12,2),\n  CONSTRAINT \"gui_orders_pkey\" PRIMARY KEY (id),\n  CONSTRAINT \"gui_orders_customer_id_fkey\" FOREIGN KEY (customer_id) REFERENCES gui_customers(id)\n);\n"
+ },
+ {
+  "shard": "gui_shard_1",
+  "ddl": "CREATE TABLE \"public\".\"gui_orders\" (\n  \"id\" integer NOT NULL,\n  \"customer_id\" integer,\n  \"amount\" numeric(12,2),\n  CONSTRAINT \"gui_orders_pkey\" PRIMARY KEY (id),\n  CONSTRAINT \"gui_orders_customer_id_fkey\" FOREIGN KEY (customer_id) REFERENCES gui_customers(id)\n);\nCREATE INDEX gui_orders_amount ON public.gui_orders USING btree (amount);\n"
+ },
+ {
+  "shard": "gui_shard_2",
+  "ddl": "CREATE TABLE \"public\".\"gui_orders\" (\n  \"id\" integer NOT NULL,\n  \"customer_id\" integer,\n  \"amount\" numeric(12,2),\n  CONSTRAINT \"gui_orders_pkey\" PRIMARY KEY (id),\n  CONSTRAINT \"gui_orders_customer_id_fkey\" FOREIGN KEY (customer_id) REFERENCES gui_customers(id)\n);\n"
+ }
+]

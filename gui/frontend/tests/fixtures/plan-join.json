@@ -1,0 +1,223 @@
+{
+ "sql": "select b.grp, count(*), max(i.value) from public.gui_big b left join public.gui_items i on i.id = b.id where b.payload like '%x%' group by b.grp order by 2 desc limit 20",
+ "analyzed": true,
+ "serverVersion": 140018,
+ "shardCount": 1,
+ "groups": [
+  {
+   "shape": "Seq Scan on gui_big + Seq Scan on gui_items",
+   "shards": [
+    "gui_shard_0"
+   ],
+   "representative": "gui_shard_0",
+   "times": [
+    {
+     "shard": "gui_shard_0",
+     "execMs": 12.29
+    }
+   ],
+   "planningMs": 0.082,
+   "executionMs": 12.29,
+   "rowsReturned": 20,
+   "rowsProcessed": 60002,
+   "diskReadMb": 0,
+   "tempMb": 0,
+   "mainProblem": "Aggregate  (~37% est. self time)",
+   "risk": "medium",
+   "notEvaluated": [
+    "io-time-dominant: needs track_io_timing"
+   ],
+   "findings": [
+    {
+     "rule": "row-misestimate",
+     "severity": "WARNING",
+     "node": "Hash",
+     "title": "Planner overestimated rows by 1020× at Hash",
+     "evidence": [
+      "estimated 2040, actual 2 rows per loop"
+     ],
+     "hypothesis": "stale or insufficient statistics (or correlated columns) — bad estimates lead to wrong join/scan choices",
+     "checks": [
+      "trace the misestimate to the base scan(s) feeding this node",
+      "are the underlying columns stale or correlated?"
+     ],
+     "actions": [
+      "ANALYZE the base tables under this node, and consider extended statistics (CREATE STATISTICS) on correlated columns"
+     ],
+     "confidence": 0.85,
+     "impact": "high"
+    },
+    {
+     "rule": "row-misestimate",
+     "severity": "WARNING",
+     "node": "Seq Scan on gui_items i",
+     "title": "Planner overestimated rows by 1020× at Seq Scan on gui_items i",
+     "evidence": [
+      "estimated 2040, actual 2 rows per loop"
+     ],
+     "hypothesis": "stale or insufficient statistics (or correlated columns) — bad estimates lead to wrong join/scan choices",
+     "checks": [
+      "check pg_stats freshness / n_distinct for gui_items",
+      "are the filtered columns correlated?"
+     ],
+     "actions": [
+      "ANALYZE gui_items;",
+      "CREATE STATISTICS ... (dependencies, mcv) ON col_a, col_b FROM gui_items;"
+     ],
+     "confidence": 0.85,
+     "impact": "high"
+    }
+   ],
+   "tree": {
+    "id": 1,
+    "label": "Limit",
+    "type": "Limit",
+    "cost": 2050.77,
+    "selfCost": 0,
+    "planRows": 20,
+    "analyzed": true,
+    "actualRows": 20,
+    "loops": 1,
+    "totalMs": 12.262,
+    "selfMs": 0.0010000000000012221,
+    "share": 0.00008136696501230449,
+    "misestimate": 1,
+    "under": false,
+    "rowsRemoved": 0,
+    "children": [
+     {
+      "id": 2,
+      "label": "Sort",
+      "type": "Sort",
+      "cost": 2051.97,
+      "selfCost": 14.559999999999718,
+      "planRows": 500,
+      "analyzed": true,
+      "actualRows": 20,
+      "loops": 1,
+      "totalMs": 12.261,
+      "selfMs": 0.04099999999999859,
+      "share": 0.0033360455655002926,
+      "misestimate": 25,
+      "under": false,
+      "rowsRemoved": 0,
+      "conditions": [
+       "Sort Key: (count(*)) DESC"
+      ],
+      "notes": [
+       "sort: top-N heapsort, 25 kB memory"
+      ],
+      "children": [
+       {
+        "id": 3,
+        "label": "Aggregate",
+        "type": "Aggregate",
+        "detail": "Hashed",
+        "cost": 2037.41,
+        "selfCost": 455,
+        "planRows": 500,
+        "analyzed": true,
+        "actualRows": 500,
+        "loops": 1,
+        "totalMs": 12.22,
+        "selfMs": 4.502000000000001,
+        "share": 0.3663140764849472,
+        "misestimate": 1,
+        "under": false,
+        "rowsRemoved": 0,
+        "conditions": [
+         "Group Key: b.grp"
+        ],
+        "children": [
+         {
+          "id": 4,
+          "label": "Hash Join",
+          "type": "Hash Join",
+          "detail": "Left",
+          "cost": 1582.41,
+          "selfCost": 183.01000000000008,
+          "planRows": 60000,
+          "analyzed": true,
+          "actualRows": 60000,
+          "loops": 1,
+          "totalMs": 7.718,
+          "selfMs": 3.3909999999999996,
+          "share": 0.2759153783563873,
+          "misestimate": 1,
+          "under": false,
+          "rowsRemoved": 0,
+          "conditions": [
+           "Hash Cond: (b.id = i.id)"
+          ],
+          "children": [
+           {
+            "id": 5,
+            "label": "Seq Scan on gui_big b",
+            "type": "Seq Scan",
+            "relation": "public.gui_big",
+            "cost": 1369,
+            "selfCost": 1369,
+            "planRows": 60000,
+            "analyzed": true,
+            "actualRows": 60000,
+            "loops": 1,
+            "totalMs": 4.312,
+            "selfMs": 4.312,
+            "share": 0.3508543531326282,
+            "misestimate": 1,
+            "under": false,
+            "rowsRemoved": 0,
+            "conditions": [
+             "Filter: (b.payload ~~ '%x%'::text)"
+            ]
+           },
+           {
+            "id": 6,
+            "label": "Hash",
+            "type": "Hash",
+            "detail": "Inner",
+            "cost": 30.4,
+            "selfCost": 0,
+            "planRows": 2040,
+            "analyzed": true,
+            "actualRows": 2,
+            "loops": 1,
+            "totalMs": 0.015,
+            "selfMs": 0.013,
+            "share": 0.0010577705451586656,
+            "misestimate": 1020,
+            "under": false,
+            "rowsRemoved": 0,
+            "children": [
+             {
+              "id": 7,
+              "label": "Seq Scan on gui_items i",
+              "type": "Seq Scan",
+              "relation": "public.gui_items",
+              "cost": 30.4,
+              "selfCost": 30.4,
+              "planRows": 2040,
+              "analyzed": true,
+              "actualRows": 2,
+              "loops": 1,
+              "totalMs": 0.002,
+              "selfMs": 0.002,
+              "share": 0.0001627339300244101,
+              "misestimate": 1020,
+              "under": false,
+              "rowsRemoved": 0
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "planJson": "[{\"Execution Time\":12.29,\"Plan\":{\"Actual Loops\":1,\"Actual Rows\":20,\"Actual Startup Time\":12.261,\"Actual Total Time\":12.262,\"Async Capable\":false,\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Limit\",\"Output\":[\"b.grp\",\"(count(*))\",\"(max(i.value))\"],\"Parallel Aware\":false,\"Plan Rows\":20,\"Plan Width\":16,\"Plans\":[{\"Actual Loops\":1,\"Actual Rows\":20,\"Actual Startup Time\":12.26,\"Actual Total Time\":12.261,\"Async Capable\":false,\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Sort\",\"Output\":[\"b.grp\",\"(count(*))\",\"(max(i.value))\"],\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Plan Rows\":500,\"Plan Width\":16,\"Plans\":[{\"Actual Loops\":1,\"Actual Rows\":500,\"Actual Startup Time\":12.189,\"Actual Total Time\":12.22,\"Async Capable\":false,\"Disk Usage\":0,\"Group Key\":[\"b.grp\"],\"HashAgg Batches\":1,\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Aggregate\",\"Output\":[\"b.grp\",\"count(*)\",\"max(i.value)\"],\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Partial Mode\":\"Simple\",\"Peak Memory Usage\":105,\"Plan Rows\":500,\"Plan Width\":16,\"Planned Partitions\":0,\"Plans\":[{\"Actual Loops\":1,\"Actual Rows\":60000,\"Actual Startup Time\":0.026,\"Actual Total Time\":7.718,\"Async Capable\":false,\"Hash Cond\":\"(b.id = i.id)\",\"Inner Unique\":true,\"Join Type\":\"Left\",\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Hash Join\",\"Output\":[\"b.grp\",\"i.value\"],\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Plan Rows\":60000,\"Plan Width\":8,\"Plans\":[{\"Actual Loops\":1,\"Actual Rows\":60000,\"Actual Startup Time\":0.003,\"Actual Total Time\":4.312,\"Alias\":\"b\",\"Async Capable\":false,\"Filter\":\"(b.payload ~~ '%x%'::text)\",\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Seq Scan\",\"Output\":[\"b.id\",\"b.grp\",\"b.payload\"],\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Plan Rows\":60000,\"Plan Width\":8,\"Relation Name\":\"gui_big\",\"Rows Removed by Filter\":0,\"Schema\":\"public\",\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":619,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":1369,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0},{\"Actual Loops\":1,\"Actual Rows\":2,\"Actual Startup Time\":0.015,\"Actual Total Time\":0.015,\"Async Capable\":false,\"Hash Batches\":1,\"Hash Buckets\":2048,\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Hash\",\"Original Hash Batches\":1,\"Original Hash Buckets\":2048,\"Output\":[\"i.value\",\"i.id\"],\"Parallel Aware\":false,\"Parent Relationship\":\"Inner\",\"Peak Memory Usage\":17,\"Plan Rows\":2040,\"Plan Width\":8,\"Plans\":[{\"Actual Loops\":1,\"Actual Rows\":2,\"Actual Startup Time\":0.001,\"Actual Total Time\":0.002,\"Alias\":\"i\",\"Async Capable\":false,\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Seq Scan\",\"Output\":[\"i.value\",\"i.id\"],\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Plan Rows\":2040,\"Plan Width\":8,\"Relation Name\":\"gui_items\",\"Schema\":\"public\",\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":1,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":30.4,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0}],\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":1,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":30.4,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":30.4,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0}],\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":620,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":55.9,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":1582.41,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0}],\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":620,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":2032.41,\"Strategy\":\"Hashed\",\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":2037.41,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0}],\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":623,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Sort Key\":[\"(count(*)) DESC\"],\"Sort Method\":\"top-N heapsort\",\"Sort Space Type\":\"Memory\",\"Sort Space Used\":25,\"Startup Cost\":2050.72,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":2051.97,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0}],\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":623,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":2050.72,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":2050.77,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0},\"Planning\":{\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":20,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0},\"Planning Time\":0.082,\"Settings\":{},\"Triggers\":[]}]"
+  }
+ ]
+}

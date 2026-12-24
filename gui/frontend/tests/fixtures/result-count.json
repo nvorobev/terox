@@ -1,0 +1,54 @@
+{
+ "columns": [
+  "shard",
+  "n",
+  "top"
+ ],
+ "rows": [
+  [
+   "gui_shard_0",
+   "60000",
+   "60000"
+  ],
+  [
+   "gui_shard_1",
+   "60000",
+   "60000"
+  ],
+  [
+   "gui_shard_2",
+   "60000",
+   "60000"
+  ]
+ ],
+ "shards": [
+  {
+   "label": "gui_shard_0",
+   "database": "gui_shard_0",
+   "state": "ok",
+   "rows": 1,
+   "affected": 0,
+   "durationMs": 3
+  },
+  {
+   "label": "gui_shard_1",
+   "database": "gui_shard_1",
+   "state": "ok",
+   "rows": 1,
+   "affected": 0,
+   "durationMs": 3
+  },
+  {
+   "label": "gui_shard_2",
+   "database": "gui_shard_2",
+   "state": "ok",
+   "rows": 1,
+   "affected": 0,
+   "durationMs": 3
+  }
+ ],
+ "durationMs": 4,
+ "truncated": false,
+ "partial": false,
+ "cancelled": false
+}

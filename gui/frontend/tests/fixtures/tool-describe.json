@@ -1,0 +1,83 @@
+{
+ "text": "public.gui_items  — first-shard sample on gui_shard_0; \\diff public.gui_items for cross-shard drift\n\nColumns\n┌─────────┬─────────┬──────────┬─────────┐\n│ column  │ type    │ nullable │ default │\n├─────────┼─────────┼──────────┼─────────┤\n│ id      │ integer │ no       │ NULL    │\n│ value   │ integer │ no       │ NULL    │\n│ version │ integer │ yes      │ NULL    │\n└─────────┴─────────┴──────────┴─────────┘\n(3 rows)\n\nIndexes\n┌────────────────┬─────────┬───────┬─────────────────────────────────────────────────────────────────────────┐\n│ index          │ kind    │ state │ definition                                                              │\n├────────────────┼─────────┼───────┼─────────────────────────────────────────────────────────────────────────┤\n│ gui_items_pkey │ primary │       │ CREATE UNIQUE INDEX gui_items_pkey ON public.gui_items USING btree (id) │\n└────────────────┴─────────┴───────┴─────────────────────────────────────────────────────────────────────────┘\n(1 rows)\n\nSize\n┌────────────┬─────────┬───────┐\n│ table      │ indexes │ total │\n├────────────┼─────────┼───────┤\n│ 8192 bytes │ 16 kB   │ 24 kB │\n└────────────┴─────────┴───────┘\n(1 rows)\n",
+ "selector": "all",
+ "blocks": [
+  {
+   "kind": "text",
+   "text": "public.gui_items  — first-shard sample on gui_shard_0; \\diff public.gui_items for cross-shard drift\n\nColumns"
+  },
+  {
+   "kind": "table",
+   "columns": [
+    "column",
+    "type",
+    "nullable",
+    "default"
+   ],
+   "rows": [
+    [
+     "id",
+     "integer",
+     "no",
+     "NULL"
+    ],
+    [
+     "value",
+     "integer",
+     "no",
+     "NULL"
+    ],
+    [
+     "version",
+     "integer",
+     "yes",
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "(3 rows)\n\nIndexes"
+  },
+  {
+   "kind": "table",
+   "columns": [
+    "index",
+    "kind",
+    "state",
+    "definition"
+   ],
+   "rows": [
+    [
+     "gui_items_pkey",
+     "primary",
+     "",
+     "CREATE UNIQUE INDEX gui_items_pkey ON public.gui_items USING btree (id)"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "(1 rows)\n\nSize"
+  },
+  {
+   "kind": "table",
+   "columns": [
+    "table",
+    "indexes",
+    "total"
+   ],
+   "rows": [
+    [
+     "8192 bytes",
+     "16 kB",
+     "24 kB"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "(1 rows)"
+  }
+ ]
+}

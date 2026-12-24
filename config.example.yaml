@@ -1,0 +1,112 @@
+# Copy this file to config.yaml and replace the example credentials.
+# Keep config.yaml out of version control. Check it with terox validate.
+#
+# Search order: -c, TEROX_CONFIG, the working directory, the executable
+# directory, then $XDG_CONFIG_HOME/terox (default: ~/.config/terox).
+
+write_mode_default: false   # Start read-only; enable writes with \write on.
+editor: tea                 # tea (live completion menu) or readline
+auto_keymap: true           # Correct Cyrillic keyboard layout outside quoted SQL.
+max_rows: 100               # Zero removes the row limit.
+
+# Initial console settings; each can be changed during a session.
+# timing: true              # \timing: show query duration
+# impact: false             # \impact: preview affected rows before UPDATE or DELETE
+# suggest: true             # \suggest: show inline completions
+# expanded: false           # \x: display one field per line
+
+fanout_mode: parallel       # Use sequential to query one shard at a time.
+# fanout_concurrency: 32    # Cap concurrent shards in parallel mode.
+
+query_timeout: 5s           # Client deadline per shard.
+statement_timeout: 1s       # Server timeout for reads and migrations; change with \timeout.
+# lock_timeout: 500ms       # Server limit on time spent waiting for locks.
+# migration_timeout: 30m    # Client deadline, required for nontransactional migrations
+                            # in production. Zero leaves timeout enforcement to PostgreSQL.
+
+# write_error_mode: stop    # Cancel outstanding writes on the first failure.
+                            # Use continue to try every shard and collect outcomes.
+
+# allow_insecure_prod: false  # Allow disable, allow or prefer on remote production
+                              # hosts even though these modes can use plaintext.
+
+# Both host_template and db_template support zero-based and one-based positions:
+#   {p}     -> 0, 1, 2, ...        {p1}    -> 1, 2, 3, ...
+#   {p:03}  -> 000, 001, 002, ...  {p1:03} -> 001, 002, 003, ...
+
+services:
+  shop:
+    storages:
+
+      sharded:
+        host_template: db-shop
+        db_template: shard_{p}            # shard_0 through shard_127
+        port: 6432
+        user: app_ro                      # Connect with the least privileges needed.
+        password: CHANGE_ME
+        count: 128
+        sslmode: verify-full              # Verify the certificate and host name.
+        # Optional connection settings:
+        # sslrootcert: ~/.postgresql/root.crt   # Trusted CA for verify-ca or verify-full.
+        # sslcert: ~/.postgresql/client.crt     # Client certificates require a matching key.
+        # sslkey:  ~/.postgresql/client.key
+        # connect_timeout: 5s                   # libpq uses whole seconds.
+        # password_env: TEROX_SHOP_PASSWORD     # Overrides password without storing a secret here.
+        # passfile: ~/.pgpass                   # Leave password empty to use a libpq password file.
+        prod: true
+        migration_role: app_writer        # SET LOCAL ROLE for writes. Grant this role
+                                          # to the connection user, not superuser privileges.
+
+      by_db:                              # One host, one database per shard.
+        host_template: db-shop
+        db_template: shard_{p1:03}        # shard_001 through shard_016
+        port: 6432
+        user: app_ro
+        password: CHANGE_ME
+        count: 16
+        sslmode: verify-full
+        prod: true
+        migration_role: app_writer
+
+      by_host_and_db:                     # Host and database numbering can differ.
+        host_template: db-shop-node{p1:02}
+        db_template: shop_{p}
+        port: 6432
+        user: app_ro
+        password: CHANGE_ME
+        count: 8
+        sslmode: verify-full
+        prod: true
+        migration_role: app_writer
+
+      single:                             # No placeholders needed for a single database.
+        host_template: db-shop-single
+        db_template: shop
+        port: 6432
+        user: app_ro
+        password: CHANGE_ME
+        count: 1
+        sslmode: verify-full
+        prod: true
+        migration_role: app_writer
+
+      staging:
+        host_template: db-shop-staging
+        db_template: shop
+        port: 6432
+        user: app_rw                      # Without migration_role, writes use this role.
+        password: CHANGE_ME
+        count: 1
+        sslmode: require                  # Encryption alone does not verify the server's identity.
+        prod: false
+
+  local:
+    storages:
+      dev:
+        host_template: 127.0.0.1
+        db_template: shard_{p}
+        port: 6432
+        user: dev
+        password: dev
+        count: 2
+        prod: false                       # sslmode defaults to disable on this local setup.

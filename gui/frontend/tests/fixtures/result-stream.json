@@ -1,0 +1,89 @@
+[
+ {
+  "runId": "",
+  "status": {
+   "label": "gui_shard_1",
+   "database": "gui_shard_1",
+   "state": "ok",
+   "rows": 2,
+   "affected": 0,
+   "durationMs": 2
+  },
+  "columns": [
+   "id",
+   "value"
+  ],
+  "rows": [
+   [
+    "1",
+    "43"
+   ],
+   [
+    "101",
+    "20"
+   ]
+  ],
+  "done": 1,
+  "total": 3,
+  "failed": 0,
+  "shard": "gui_shard_1"
+ },
+ {
+  "runId": "",
+  "status": {
+   "label": "gui_shard_0",
+   "database": "gui_shard_0",
+   "state": "ok",
+   "rows": 2,
+   "affected": 0,
+   "durationMs": 2
+  },
+  "columns": [
+   "id",
+   "value"
+  ],
+  "rows": [
+   [
+    "1",
+    "10"
+   ],
+   [
+    "100",
+    "20"
+   ]
+  ],
+  "done": 2,
+  "total": 3,
+  "failed": 0,
+  "shard": "gui_shard_0"
+ },
+ {
+  "runId": "",
+  "status": {
+   "label": "gui_shard_2",
+   "database": "gui_shard_2",
+   "state": "ok",
+   "rows": 2,
+   "affected": 0,
+   "durationMs": 2
+  },
+  "columns": [
+   "id",
+   "value"
+  ],
+  "rows": [
+   [
+    "1",
+    "10"
+   ],
+   [
+    "102",
+    "20"
+   ]
+  ],
+  "done": 3,
+  "total": 3,
+  "failed": 0,
+  "shard": "gui_shard_2"
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "generation": 1,
+ "text": "┌─────────────┬───────┬──────────┬────────────────────┬───────────┬───────┬─────────────┬────────────┬───────────┬────────────┬───────┐\n│ shard       │ pid   │ user     │ app                │ client    │ state │ state_age_s │ xact_age_s │ wait_type │ wait       │ query │\n├─────────────┼───────┼──────────┼────────────────────┼───────────┼───────┼─────────────┼────────────┼───────────┼────────────┼───────┤\n│ gui_shard_1 │ 92598 │ postgres │ gui_activity_probe │ localhost │ idle  │ 0           │            │ Client    │ ClientRead │       │\n└─────────────┴───────┴──────────┴────────────────────┴───────────┴───────┴─────────────┴────────────┴───────────┴────────────┴───────┘\n1 row(s) across 3 shard(s)\n",
+ "blocks": [
+  {
+   "kind": "table",
+   "columns": [
+    "shard",
+    "pid",
+    "user",
+    "app",
+    "client",
+    "state",
+    "state_age_s",
+    "xact_age_s",
+    "wait_type",
+    "wait",
+    "query"
+   ],
+   "rows": [
+    [
+     "gui_shard_1",
+     "92598",
+     "postgres",
+     "gui_activity_probe",
+     "localhost",
+     "idle",
+     "0",
+     "",
+     "Client",
+     "ClientRead",
+     ""
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "1 row(s) across 3 shard(s)"
+  }
+ ]
+}

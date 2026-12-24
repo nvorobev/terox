@@ -1,0 +1,31 @@
+{
+ "text": "┌─────────────┬───────┐\n│ shard       │ count │\n├─────────────┼───────┤\n│ gui_shard_0 │ 2     │\n│ gui_shard_1 │ 2     │\n│ gui_shard_2 │ 2     │\n└─────────────┴───────┘\nTOTAL: 6 across 3 shard(s)\n",
+ "selector": "all",
+ "blocks": [
+  {
+   "kind": "table",
+   "columns": [
+    "shard",
+    "count"
+   ],
+   "rows": [
+    [
+     "gui_shard_0",
+     "2"
+    ],
+    [
+     "gui_shard_1",
+     "2"
+    ],
+    [
+     "gui_shard_2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "TOTAL: 6 across 3 shard(s)"
+  }
+ ]
+}

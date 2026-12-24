@@ -1,0 +1,34 @@
+{
+ "diagnostics": [
+  [
+   {
+    "code": "select-star",
+    "severity": "info",
+    "start": 0,
+    "end": 8,
+    "message": "SELECT * fetches every column and is fragile to schema changes"
+   },
+   {
+    "code": "unknown-relation",
+    "severity": "error",
+    "start": 14,
+    "end": 31,
+    "message": "unknown-relation",
+    "subject": "public.gui_orderz"
+   }
+  ],
+  [
+   {
+    "code": "unqualified-write",
+    "severity": "error",
+    "start": 0,
+    "end": 6,
+    "message": "statement modifies ALL rows (no top-level WHERE)"
+   }
+  ]
+ ],
+ "statements": [
+  "select * from public.gui_orderz o join public.gui_customers c on c.id = o.customer_id",
+  "update public.gui_orders set amount = 0"
+ ]
+}

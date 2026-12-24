@@ -1,0 +1,153 @@
+{
+ "sql": "select * from public.gui_big where grp = 7",
+ "analyzed": true,
+ "serverVersion": 140018,
+ "shardCount": 3,
+ "groups": [
+  {
+   "shape": "Seq Scan on gui_big",
+   "shards": [
+    "gui_shard_0",
+    "gui_shard_1"
+   ],
+   "representative": "gui_shard_1",
+   "times": [
+    {
+     "shard": "gui_shard_0",
+     "execMs": 2.46
+    },
+    {
+     "shard": "gui_shard_1",
+     "execMs": 3.258
+    }
+   ],
+   "planningMs": 0.008,
+   "executionMs": 3.258,
+   "rowsReturned": 120,
+   "rowsProcessed": 60000,
+   "diskReadMb": 0,
+   "tempMb": 0,
+   "mainProblem": "Seq Scan on gui_big  (~100% est. self time)",
+   "risk": "medium",
+   "notEvaluated": [
+    "io-time-dominant: needs track_io_timing"
+   ],
+   "findings": [
+    {
+     "rule": "seqscan-high-filter",
+     "severity": "WARNING",
+     "node": "Seq Scan on gui_big",
+     "title": "Seq Scan on gui_big reads almost the whole table then filters it",
+     "evidence": [
+      "read 60000 rows, kept 120 (99.8% discarded by filter)"
+     ],
+     "hypothesis": "the predicate lacks a selective usable index, so every row is read and filtered",
+     "checks": [
+      "compare the filter columns against existing indexes (\\d gui_big)",
+      "is the table genuinely small? then a seq scan is fine"
+     ],
+     "actions": [
+      "consider an index covering the filter (a partial index if it selects a small fraction):\n  CREATE INDEX CONCURRENTLY ON gui_big (...)  WHERE (gui_big.grp = 7);"
+     ],
+     "confidence": 0.75,
+     "impact": "high"
+    }
+   ],
+   "tree": {
+    "id": 1,
+    "label": "Seq Scan on gui_big",
+    "type": "Seq Scan",
+    "relation": "public.gui_big",
+    "cost": 1369,
+    "selfCost": 1369,
+    "planRows": 120,
+    "analyzed": true,
+    "actualRows": 120,
+    "loops": 1,
+    "totalMs": 3.254,
+    "selfMs": 3.254,
+    "share": 0.9987722529158993,
+    "misestimate": 1,
+    "under": false,
+    "rowsRemoved": 59880,
+    "conditions": [
+     "Filter: (gui_big.grp = 7)"
+    ]
+   },
+   "planJson": "[{\"Execution Time\":3.258,\"Plan\":{\"Actual Loops\":1,\"Actual Rows\":120,\"Actual Startup Time\":0.004,\"Actual Total Time\":3.254,\"Alias\":\"gui_big\",\"Async Capable\":false,\"Filter\":\"(gui_big.grp = 7)\",\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Seq Scan\",\"Output\":[\"id\",\"grp\",\"payload\"],\"Parallel Aware\":false,\"Plan Rows\":120,\"Plan Width\":49,\"Relation Name\":\"gui_big\",\"Rows Removed by Filter\":59880,\"Schema\":\"public\",\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":619,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Startup Cost\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":1369,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0},\"Planning\":{\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":0,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0},\"Planning Time\":0.008,\"Settings\":{},\"Triggers\":[]}]"
+  },
+  {
+   "shape": "Bitmap Heap Scan on gui_big",
+   "shards": [
+    "gui_shard_2"
+   ],
+   "representative": "gui_shard_2",
+   "times": [
+    {
+     "shard": "gui_shard_2",
+     "execMs": 0.251
+    }
+   ],
+   "planningMs": 0.014,
+   "executionMs": 0.251,
+   "rowsReturned": 120,
+   "rowsProcessed": 120,
+   "diskReadMb": 0.015625,
+   "tempMb": 0,
+   "mainProblem": "Bitmap Heap Scan on gui_big  (~90% est. self time)",
+   "risk": "low",
+   "notEvaluated": [
+    "io-time-dominant: needs track_io_timing"
+   ],
+   "findings": [],
+   "tree": {
+    "id": 1,
+    "label": "Bitmap Heap Scan on gui_big",
+    "type": "Bitmap Heap Scan",
+    "relation": "public.gui_big",
+    "cost": 307.61,
+    "selfCost": 302.42,
+    "planRows": 120,
+    "analyzed": true,
+    "actualRows": 120,
+    "loops": 1,
+    "totalMs": 0.244,
+    "selfMs": 0.226,
+    "share": 0.900398406374502,
+    "misestimate": 1,
+    "under": false,
+    "rowsRemoved": 0,
+    "notes": [
+     "read from disk: 0.0 MB"
+    ],
+    "children": [
+     {
+      "id": 2,
+      "label": "Bitmap Index Scan using gui_big_grp",
+      "type": "Bitmap Index Scan",
+      "index": "gui_big_grp",
+      "cost": 5.19,
+      "selfCost": 5.19,
+      "planRows": 120,
+      "analyzed": true,
+      "actualRows": 120,
+      "loops": 1,
+      "totalMs": 0.018,
+      "selfMs": 0.018,
+      "share": 0.07171314741035856,
+      "misestimate": 1,
+      "under": false,
+      "rowsRemoved": 0,
+      "conditions": [
+       "Index Cond: (gui_big.grp = 7)"
+      ],
+      "notes": [
+       "read from disk: 0.0 MB"
+      ]
+     }
+    ]
+   },
+   "planJson": "[{\"Execution Time\":0.251,\"Plan\":{\"Actual Loops\":1,\"Actual Rows\":120,\"Actual Startup Time\":0.028,\"Actual Total Time\":0.244,\"Alias\":\"gui_big\",\"Async Capable\":false,\"Exact Heap Blocks\":120,\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Lossy Heap Blocks\":0,\"Node Type\":\"Bitmap Heap Scan\",\"Output\":[\"id\",\"grp\",\"payload\"],\"Parallel Aware\":false,\"Plan Rows\":120,\"Plan Width\":49,\"Plans\":[{\"Actual Loops\":1,\"Actual Rows\":120,\"Actual Startup Time\":0.018,\"Actual Total Time\":0.018,\"Async Capable\":false,\"Index Cond\":\"(gui_big.grp = 7)\",\"Index Name\":\"gui_big_grp\",\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Node Type\":\"Bitmap Index Scan\",\"Parallel Aware\":false,\"Parent Relationship\":\"Outer\",\"Plan Rows\":120,\"Plan Width\":0,\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":0,\"Shared Read Blocks\":2,\"Shared Written Blocks\":0,\"Startup Cost\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":5.19,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0}],\"Recheck Cond\":\"(gui_big.grp = 7)\",\"Relation Name\":\"gui_big\",\"Rows Removed by Index Recheck\":0,\"Schema\":\"public\",\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":120,\"Shared Read Blocks\":2,\"Shared Written Blocks\":0,\"Startup Cost\":5.22,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0,\"Total Cost\":307.61,\"WAL Bytes\":0,\"WAL FPI\":0,\"WAL Records\":0},\"Planning\":{\"Local Dirtied Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Written Blocks\":0,\"Shared Dirtied Blocks\":0,\"Shared Hit Blocks\":0,\"Shared Read Blocks\":0,\"Shared Written Blocks\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0},\"Planning Time\":0.014,\"Settings\":{},\"Triggers\":[]}]"
+  }
+ ]
+}
